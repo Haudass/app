@@ -4,8 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Phone, Mail, MessageCircle, Fish, Anchor, Ship, MapPin } from 'lucide-react';
-import { businessInfo, fishProducts, meatProducts, submitContactForm } from '../data/mock';
+import { businessInfo, fishProducts, meatProducts } from '../data/mock';
 import { useToast } from '../hooks/use-toast';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Home = () => {
   const { toast } = useToast();
