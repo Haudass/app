@@ -33,16 +33,17 @@ const Home = () => {
     setIsSubmitting(true);
     
     try {
-      const result = await submitContactForm(formData);
+      const response = await axios.post(`${API}/contact`, formData);
       toast({
         title: "Succès!",
-        description: result.message,
+        description: response.data.message,
       });
       setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (error) {
+      console.error('Error submitting contact form:', error);
       toast({
         title: "Erreur",
-        description: "Une erreur s'est produite. Veuillez réessayer.",
+        description: error.response?.data?.detail || "Une erreur s'est produite. Veuillez réessayer.",
         variant: "destructive"
       });
     } finally {
